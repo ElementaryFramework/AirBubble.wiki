@@ -33,6 +33,7 @@ Bubble use a XML-like syntax to create and compile templates. A minimal bubble t
 </b:bubble>
 ```
 > **NOTE:** All your templates have to be wrapped in the **<b:bubble/>** tags, and the value of the b namespace is **http://bubble.na2axl.tk/schema**
+
 Save this code in a file named `test.bubble` or whatever you want.
 
 ### The compiler
