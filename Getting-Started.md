@@ -1,5 +1,3 @@
-# Getting Started with Bubble
-
 ## Installation
 
 Bubble can be installed in your project through composer:
