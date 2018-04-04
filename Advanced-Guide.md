@@ -1,11 +1,21 @@
 ## Summary
 
+* Bubble configuration
 * [Data binding](#data-binding)
 * [Functions](#functions)
+  * [Bubble functions list](#bubble-functions-list)
+* Functions context
 * Conditions
 * Loops
+  * for loop
+  * foreach loop
 * Template parts (`include`)
 * Abstract templates (`extends` and `block`)
+* Tokens API
+
+
+***
+
 
 ## Data binding
 
@@ -220,3 +230,36 @@ echo $bubble->renderFile("test.bubble");
 ```
 
 ## Functions
+
+In Bubble templates you are able to call native PHP functions and built-in functions. Every calls must be wrapped in **double** braces(`{{` and `}}`). All of built-in PHP functions must start with an `@` to create a difference with native PHP functions.
+
+### Example
+
+**test.bubble**
+```xml
+<!DOCTYPE html>
+<b:bubble xmlns:b="http://bubble.na2axl.tk/schema">
+    <html lang="en">
+
+        <head>
+            <meta charset="UTF-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+            <title>Bubble Template Test</title>
+        </head>
+
+        <body>
+            <b:text value="{{ strtoupper(${hello}) }}"/>
+            <br/>
+            With Bubble, you can call native PHP functions or built-in functions in your
+            template. All you need is to use <b>double braces</b> to wrap your call in!
+            all public members (methods and properties) of a class in your template!
+            <br/>
+            <b:text element="p" value="{{ @truncate(${long_text}, 30) }}" />
+            The previous (very) long text have {{ strlen($long_text) }} characters and have been certainly
+            truncated in 30 characters.
+        </body>
+
+    </html>
+</b:bubble>
+```
