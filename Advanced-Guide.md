@@ -231,7 +231,7 @@ echo $bubble->renderFile("test.bubble");
 
 ## Functions
 
-In Bubble templates you are able to call native PHP functions and built-in functions. Every calls must be wrapped in **double** braces(`{{` and `}}`). All of built-in PHP functions must start with an `@` to create a difference with native PHP functions.
+In Bubble templates you are able to call native PHP functions and built-in functions. Every calls must be wrapped in **double** braces(`{{` and `}}`). All of built-in Bubble functions must start with an `@` to create a difference with native PHP functions.
 
 ### Example
 
