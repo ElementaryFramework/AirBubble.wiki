@@ -253,7 +253,6 @@ In Bubble templates you are able to call native PHP functions and built-in funct
             <br/>
             With Bubble, you can call native PHP functions or built-in functions in your
             template. All you need is to use <b>double braces</b> to wrap your call in!
-            all public members (methods and properties) of a class in your template!
             <br/>
             <b:text element="p" value="{{ @truncate(${long_text}, 30) }}" />
             The previous (very) long text have {{ strlen(${long_text}) }} characters and have
@@ -297,7 +296,7 @@ echo $bubble->renderFile("test.bubble");
     <body>
         HELLO, WORLD ! 
         <br>
-        With Bubble, you can call native PHP functions or built-in functions in your template. All you need is to use <b>double braces</b> to wrap your call in! all public members (methods and properties) of a class in your template! 
+        With Bubble, you can call native PHP functions or built-in functions in your template. All you need is to use <b>double braces</b> to wrap your call in!
         <br>
         <p>Qui aliquip excepteur qui a...</p>
         The previous (very) long text have 454 characters and have been certainly truncated in 30 characters. 
