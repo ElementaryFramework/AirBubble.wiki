@@ -1,3 +1,12 @@
+## Summary
+
+* [Data binding](#data-binding)
+* [Functions](#functions)
+* Conditions
+* Loops
+* Template parts (`include`)
+* Abstract templates (`extends` and `block`)
+
 ## Data binding
 
 With Bubble, you are able to bind data in templates from PHP. To do this, you have to use `\Bubble\Bubble::set(string, object)`.
@@ -209,3 +218,5 @@ echo $bubble->renderFile("test.bubble");
     </body>
 </html>
 ```
+
+## Functions
