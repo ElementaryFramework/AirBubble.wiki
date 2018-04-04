@@ -256,10 +256,51 @@ In Bubble templates you are able to call native PHP functions and built-in funct
             all public members (methods and properties) of a class in your template!
             <br/>
             <b:text element="p" value="{{ @truncate(${long_text}, 30) }}" />
-            The previous (very) long text have {{ strlen($long_text) }} characters and have been certainly
-            truncated in 30 characters.
+            The previous (very) long text have {{ strlen(${long_text}) }} characters and have
+            been certainly truncated in 30 characters.
         </body>
 
     </html>
 </b:bubble>
+```
+
+**test.php**
+```php
+<?php
+
+use Bubble\Bubble;
+
+// Create a new instance of the compiler
+$bubble = new Bubble();
+
+// Send data to template
+$bubble->set("hello", "Hello, World !");
+$bubble->set("long_text", "Qui aliquip excepteur qui aliquip aliqua. Quis eiusmod ad duis pariatur veniam mollit pariatur sunt velit ea dolor non ex cupidatat. Laboris occaecat cupidatat esse aliqua sit mollit mollit consectetur officia eiusmod minim ut minim. Tempor excepteur esse ad officia fugiat qui veniam. Ex sunt ut elit consequat. Ea do aute ea sunt. Est pariatur fugiat ullamco eiusmod cupidatat duis duis excepteur voluptate qui. Consequat ullamco consectetur id labore.");
+
+// Compiles the template file and write the output in another
+$bubble->compileFile("test.bubble", "test.html");
+
+// Compiles the template file and return the output as string
+echo $bubble->renderFile("test.bubble");
+```
+
+**test.html**: The compiled output
+```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Bubble Template Test</title>
+    </head>
+    <body>
+        HELLO, WORLD ! 
+        <br>
+        With Bubble, you can call native PHP functions or built-in functions in your template. All you need is to use <b>double braces</b> to wrap your call in! all public members (methods and properties) of a class in your template! 
+        <br>
+        <p>Qui aliquip excepteur qui a...</p>
+        The previous (very) long text have 454 characters and have been certainly truncated in 30 characters. 
+    </body>
+</html>
 ```
