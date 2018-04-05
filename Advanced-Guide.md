@@ -1,6 +1,6 @@
 ## Summary
 
-* Bubble configuration
+* [Bubble configuration](#bubble-configuration)
 * [Data binding](#data-binding)
 * [Functions](#functions)
   * [Bubble functions list](#bubble-functions-list)
@@ -16,6 +16,31 @@
 
 ***
 
+
+## Bubble configuration
+
+Before create bubbles, you can change the behavior of the compiler by changing values of the `BubbleConfig`urator. Theses values will be used by all instances of the compiler. There are some configuration values (at the moment):
+
+* `indentOutput`: Define if the compiled output have to be indented. Default value is **`true`**
+* `templateBasePath`: The base path of templates. This is useful when creating abstract templates because the compiler search included templates from this path. Default value is **`./`**
+* `encoding`: The character encoding to use. Default value is **`utf-8`**
+
+To configure Bubble, you just have to create a new instance of the compiler, define values, and call the static method `\Bubble\Bubble::setConfiguration()` with your config.
+
+```php
+<?php
+
+use \Bubble\Bubble;
+use \Bubble\BubbleConfig;
+
+// Create a configuration
+$config = new BubbleConfig();
+$config->setIndentOutput(false);
+$config->setTemplateBasePath(realpath(__DIR__ . "/app/templates/"));
+
+// Use the configuration for all Bubble instances
+Bubble::setConfiguration($config);
+```
 
 ## Data binding
 
@@ -135,7 +160,7 @@ echo $bubble->renderFile("test.bubble");
                 <li>Is ${username} ?: ${context.isUser(${username})}</li>
                 <li>Username: ${context.data.username}</li>
                 <li>Email: ${context.data.email}</li>
-                <li>Activated: ${context.isBanished()}</li>
+                <li>Activated: ${context.isActivated()}</li>
                 <li>Banished: ${context.isBanished()}</li>
             </ul>
         </body>
@@ -222,7 +247,7 @@ echo $bubble->renderFile("test.bubble");
             <li>Is whitney ?: false</li>
             <li>Username: na2axl</li>
             <li>Email: ax.lnana@outlook.com</li>
-            <li>Activated: false</li>
+            <li>Activated: true</li>
             <li>Banished: false</li>
         </ul>
     </body>
