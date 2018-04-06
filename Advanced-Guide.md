@@ -328,3 +328,17 @@ echo $bubble->renderFile("test.bubble");
     </body>
 </html>
 ```
+
+### Bubble functions list
+
+* **`@upper(string text)`**: Transform your `text` in uppercase.
+* **`@lower(string text)`**: Transform your `text` in lowercase.
+* **`@capitalize(string text)`**: Capitalize the first letter of your `text`.
+* **`@spacify(string text, string space = " ")`**: Insert space (or optionally a given string) between all characters of the `text`.
+* **`@strip(string text, string space = " ")`**: Replaces multiple spaces, new lines and tabulations by a space (or optionally a given string).
+* **`@truncate(string text, int length = 80, string trunk = "...", bool trunkWord = false, bool trunkMiddle = false)`**: Truncates a string to the given length.
+  * `text`: The string to truncate.
+  * `length`: The trucated string length.
+  * `trunk`: The string to insert at the trucated position.
+  * `trunkWord`: Define if we break words (false) or not (true).
+  * `trunkMiddle`: Define if we truncate at the middle of the string (true) or not (false).
