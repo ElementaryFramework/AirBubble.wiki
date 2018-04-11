@@ -4,7 +4,7 @@
 * [Data binding](#data-binding)
 * [Functions](#functions)
   * [Bubble functions list](#bubble-functions-list)
-* Functions context
+* [Functions context](#functions-context)
 * Conditions
 * Loops
   * for loop
@@ -342,3 +342,6 @@ echo $bubble->renderFile("test.bubble");
   * `trunk`: The string to insert at the trucated position.
   * `trunkWord`: Define if we break words (false) or not (true).
   * `trunkMiddle`: Define if we truncate at the middle of the string (true) or not (false).
+
+## Functions context
+
