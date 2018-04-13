@@ -345,3 +345,20 @@ echo $bubble->renderFile("test.bubble");
 
 ## Functions context
 
+All template functions are found in a `FunctionsContext`. The default context of Bubble is `\Bubble\Data\FunctionsContext`, and contains all default bubble's functions. You are able to create your own context to call custom functions in your templates, you just have to create a new class which extends the default bubble's functions context.
+
+**CustomContext.php**
+```php
+```
+
+**test.bubble**
+```xml
+```
+
+**test.php**
+```php
+```
+
+**test.html**: The compiled output
+```html
+```
