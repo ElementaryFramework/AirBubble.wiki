@@ -1,14 +1,15 @@
 ## Summary
 
-* [Bubble configuration](#bubble-configuration)
+* [AirBubble configuration](#airbubble-configuration)
 * [Data binding](#data-binding)
 * [Functions](#functions)
-  * [Bubble functions list](#bubble-functions-list)
+  * [AirBubble functions list](#airbubble-functions-list)
 * [Functions context](#functions-context)
 * Conditions
 * Loops
   * for loop
   * foreach loop
+* Data tables
 * Template parts (`include`)
 * Abstract templates (`extends` and `block`)
 * Tokens API
@@ -17,39 +18,40 @@
 ***
 
 
-## Bubble configuration
+## AirBubble configuration
 
-Before create bubbles, you can change the behavior of the compiler by changing values of the `BubbleConfig`urator. Theses values will be used by all instances of the compiler. There are some configuration values (at the moment):
+Before create bubbles, you can change the behavior of the compiler by changing values of the `AirBubbleConfig`urator. Theses values will be used by all instances of the compiler. There are some configuration values:
 
 * `indentOutput`: Define if the compiled output have to be indented. Default value is **`true`**
 * `templateBasePath`: The base path of templates. This is useful when creating abstract templates because the compiler search included templates from this path. Default value is **`./`**
+* `templateExtension`: The extension to use when resolving template paths. Default value is **`bubble`**
 * `encoding`: The character encoding to use. Default value is **`utf-8`**
 
-To configure Bubble, you just have to create a new instance of the compiler, define values, and call the static method `\Bubble\Bubble::setConfiguration()` with your config.
+To configure Bubble, you just have to create a new instance of the configurator, define values, and call the static method `\AirBubble\AirBubble::setConfiguration()` with your config.
 
 ```php
 <?php
 
-use \Bubble\Bubble;
-use \Bubble\BubbleConfig;
+use \AirBubble\AirBubble;
+use \AirBubble\AirBubbleConfig;
 
 // Create a configuration
-$config = new BubbleConfig();
+$config = new AirBubbleConfig();
 $config->setIndentOutput(false);
 $config->setTemplateBasePath(realpath(__DIR__ . "/app/templates/"));
 
-// Use the configuration for all Bubble instances
-Bubble::setConfiguration($config);
+// Use the configuration for all AirBubble instances
+AirBubble::setConfiguration($config);
 ```
 
 ## Data binding
 
-With Bubble, you are able to bind data in templates from PHP. To do this, you have to use `\Bubble\Bubble::set(string, object)`.
+With AirBubble, you are able to bind data in templates from PHP. To do this, you have to use `\AirBubble\AirBubble::set(string, object)`.
 * The first parameter is a `string`, which represent the variable name of the data in the template
 * The second parameter is an `object`, which represent the value of the data
-The second parameter can be all primitive types in PHP (`string`, `number`, `array`, `boolean`, `null`, etc...) or (in the case of an user-defined type) a class which implements `\Bubble\Data\IBubbleDataContext`.
+The second parameter can be all primitive types in PHP (`string`, `number`, `array`, `boolean`, `null`, etc...) or (in the case of an user-defined type) a class which implements `\AirBubble\Data\IAirBubbleDataContext`.
 
-To use the data sent from PHP in the template, you have to use `${variable_name}` where you want to use your value (`variable_name` represents the name you pass as the first parameter of `\Bubble\Bubble::set()`)
+To use the data sent from PHP in the template, you have to write `${variable_name}` where you want to use your value (`variable_name` represents the name you pass as the first parameter of `\AirBubble\AirBubble::set()`)
 
 ### Example of primitive type data binding
 
@@ -63,13 +65,13 @@ To use the data sent from PHP in the template, you have to use `${variable_name}
             <meta charset="UTF-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
             <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
-            <title>Bubble Template Test</title>
+            <title>AirBubble Template Test</title>
         </head>
 
         <body>
             <b:text value="${hello}"/>
             <br/>
-            With Bubble, you can pass to the template all supported primitive types of PHP!
+            With AirBubble, you can pass to the template all supported primitive types of PHP!
             <ul>
                 <li>String: ${string}</li>
                 <li>Number: ${number}</li>
@@ -88,10 +90,10 @@ To use the data sent from PHP in the template, you have to use `${variable_name}
 ```php
 <?php
 
-use Bubble\Bubble;
+use AirBubble\AirBubble;
 
 // Create a new instance of the compiler
-$bubble = new Bubble();
+$bubble = new AirBubble();
 
 // Send data to template
 $bubble->set("hello", "Hello, World !");
@@ -117,12 +119,12 @@ echo $bubble->renderFile("test.bubble");
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Bubble Template Test</title>
+        <title>AirBubble Template Test</title>
     </head>
     <body>
         Hello, World ! 
         <br>
-        With Bubble, you can pass to the template all supported primitive types of PHP! 
+        With AirBubble, you can pass to the template all supported primitive types of PHP! 
         <ul>
             <li>String: This is a string sent to the template</li>
             <li>Number: 2627</li>
@@ -148,13 +150,13 @@ echo $bubble->renderFile("test.bubble");
             <meta charset="UTF-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
             <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
-            <title>Bubble Template Test</title>
+            <title>AirBubble Template Test</title>
         </head>
 
         <body>
             <b:text value="${hello}"/>
             <br/>
-            With Bubble, you can pass to the template a data context, which allows you to use
+            With AirBubble, you can pass to the template a data context, which allows you to use
             all public members (methods and properties) of a class in your template!
             <ul>
                 <li>Is ${username} ?: ${context.isUser(${username})}</li>
@@ -173,9 +175,9 @@ echo $bubble->renderFile("test.bubble");
 ```php
 <?php
 
-use Bubble\Data\IBubbleDataContext;
+use AirBubble\Data\IAirBubbleDataContext;
 
-class User implements IBubbleDataContext {
+class User implements IAirBubbleDataContext {
 
     public $data = array(
         "id" => 1,
@@ -212,10 +214,10 @@ class User implements IBubbleDataContext {
 // Require the data context
 require_once "user.php";
 
-use Bubble\Bubble;
+use AirBubble\AirBubble;
 
 // Create a new instance of the compiler
-$bubble = new Bubble();
+$bubble = new AirBubble();
 
 // Send data to template
 $bubble->set("hello", "Hello, World !");
@@ -237,12 +239,12 @@ echo $bubble->renderFile("test.bubble");
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Bubble Template Test</title>
+        <title>AirBubble Template Test</title>
     </head>
     <body>
         Hello, World ! 
         <br>
-        With Bubble, you can pass to the template a data context, which allows you to use all public members (methods and properties) of a class in your template! 
+        With AirBubble, you can pass to the template a data context, which allows you to use all public members (methods and properties) of a class in your template! 
         <ul>
             <li>Is whitney ?: false</li>
             <li>Username: na2axl</li>
@@ -256,7 +258,7 @@ echo $bubble->renderFile("test.bubble");
 
 ## Functions
 
-In Bubble templates you are able to call native PHP functions and built-in functions. Every calls must be wrapped in **double** braces(`{{` and `}}`). All of built-in Bubble functions must start with an `@` to create a difference with native PHP functions.
+In AirBubble templates you are able to call native PHP functions and built-in functions. Every calls must be wrapped in **double** braces(`{{` and `}}`). All of built-in AirBubble functions must start with an `@` to create a difference with native PHP functions.
 
 ### Example
 
@@ -270,13 +272,13 @@ In Bubble templates you are able to call native PHP functions and built-in funct
             <meta charset="UTF-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
             <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
-            <title>Bubble Template Test</title>
+            <title>AirBubble Template Test</title>
         </head>
 
         <body>
             <b:text value="{{ strtoupper(${hello}) }}"/>
             <br/>
-            With Bubble, you can call native PHP functions or built-in functions in your
+            With AirBubble, you can call native PHP functions or built-in functions in your
             template. All you need is to use <b>double braces</b> to wrap your call in!
             <br/>
             <b:text element="p" value="{{ @truncate(${long_text}, 30) }}" />
@@ -292,10 +294,10 @@ In Bubble templates you are able to call native PHP functions and built-in funct
 ```php
 <?php
 
-use Bubble\Bubble;
+use AirBubble\AirBubble;
 
 // Create a new instance of the compiler
-$bubble = new Bubble();
+$bubble = new AirBubble();
 
 // Send data to template
 $bubble->set("hello", "Hello, World !");
@@ -316,12 +318,12 @@ echo $bubble->renderFile("test.bubble");
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Bubble Template Test</title>
+        <title>AirBubble Template Test</title>
     </head>
     <body>
         HELLO, WORLD ! 
         <br>
-        With Bubble, you can call native PHP functions or built-in functions in your template. All you need is to use <b>double braces</b> to wrap your call in!
+        With AirBubble, you can call native PHP functions or built-in functions in your template. All you need is to use <b>double braces</b> to wrap your call in!
         <br>
         <p>Qui aliquip excepteur qui a...</p>
         The previous (very) long text have 454 characters and have been certainly truncated in 30 characters. 
@@ -345,20 +347,96 @@ echo $bubble->renderFile("test.bubble");
 
 ## Functions context
 
-All template functions are found in a `FunctionsContext`. The default context of Bubble is `\Bubble\Data\FunctionsContext`, and contains all default bubble's functions. You are able to create your own context to call custom functions in your templates, you just have to create a new class which extends the default bubble's functions context.
+All template functions are found in a `FunctionsContext`. The default context of AirBubble is `\AirBubble\Data\FunctionsContext`, and contains all default bubble's functions. You are able to create your own context to call custom functions in your templates, you just have to create a new class which extends the default AirBubble's functions context.
 
-**CustomContext.php**
+**CustomFunctionsContext.php**
 ```php
+<?php
+
+use AirBubble\Data\FunctionsContext;
+
+class CustomFunctionsContext extends \AirBubble\Data\FunctionsContext
+{
+    public function replaceSpacesWithDashes($string)
+    {
+        return str_replace(" ", "-", $this->lower($string));
+    }
+}
 ```
 
 **test.bubble**
 ```xml
+<!DOCTYPE html>
+<b:bubble xmlns:b="http://bubble.na2axl.tk/schema">
+    <html lang="en">
+
+        <head>
+            <meta charset="UTF-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+            <title>AirBubble Template Test</title>
+        </head>
+
+        <body>
+            <b:text value="{{ strtoupper(${hello}) }}"/>
+            <br/>
+            With AirBubble, you can call native PHP functions, built-in functions, or your custom
+            set of functions in your template. All you need is to use <b>double braces</b> to wrap
+            your call in!
+            <br/>
+            <b:text element="p" value="{{ @replaceSpacesWithDashes(@truncate(${long_text}, 30)) }}" />
+            The previous (very) long text have {{ strlen(${long_text}) }} characters and have
+            been certainly truncated in 30 characters, transformed in lowercase, and all spaces
+            become dashes.
+        </body>
+
+    </html>
+</b:bubble>
 ```
 
 **test.php**
 ```php
+<?php
+
+require_once "CustomFunctionsContext.php";
+
+use AirBubble\AirBubble;
+use AirBubble\Util\EvalSandBox;
+
+// We define the custom functions context 
+EvalSandBox::setFunctionsContext(CustomFunctionsContext::class);
+
+// Create a new instance of the compiler
+$bubble = new AirBubble();
+
+// Send data to template
+$bubble->set("hello", "Hello, World !");
+$bubble->set("long_text", "Qui aliquip excepteur qui aliquip aliqua. Quis eiusmod ad duis pariatur veniam mollit pariatur sunt velit ea dolor non ex cupidatat. Laboris occaecat cupidatat esse aliqua sit mollit mollit consectetur officia eiusmod minim ut minim. Tempor excepteur esse ad officia fugiat qui veniam. Ex sunt ut elit consequat. Ea do aute ea sunt. Est pariatur fugiat ullamco eiusmod cupidatat duis duis excepteur voluptate qui. Consequat ullamco consectetur id labore.");
+
+// Compiles the template file and write the output in another
+$bubble->compileFile("test.bubble", "test.html");
+
+// Compiles the template file and return the output as string
+echo $bubble->renderFile("test.bubble");
 ```
 
 **test.html**: The compiled output
 ```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>AirBubble Template Test</title>
+    </head>
+    <body>
+        HELLO, WORLD ! 
+        <br>
+        With AirBubble, you can call native PHP functions, built-in functions, or your custom set of functions in your template. All you need is to use <b>double braces</b> to wrap your call in! 
+        <br>
+        <p>qui-aliquip-excepteur-qui-a...</p>
+        The previous (very) long text have 454 characters and have been certainly truncated in 30 characters, transformed in lowercase, and all spaces become dashes. 
+    </body>
+</html>
 ```
