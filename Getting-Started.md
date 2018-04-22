@@ -2,9 +2,9 @@
 
 Bubble can be installed in your project through composer:
 ```bash
-$ composer require na2axl/bubble
+$ composer require elementaryframework/air-bubble
 ```
-Once installed, you just have to use Bubble through the `\Bubble` namespace.
+Once installed, you just have to use Bubble through the `\AirBubble` namespace.
 
 ## Creating your first bubble...
 
@@ -40,10 +40,10 @@ The Bubble engine is written in PHP. So to compile the previously written file, 
 ```php
 <?php
 
-use Bubble\Bubble;
+use AirBubble\AirBubble;
 
 // Create a new instance of the compiler
-$bubble = new Bubble();
+$bubble = new AirBubble();
 
 // Compiles the template file and write the output in another
 $bubble->compileFile("test.bubble", "test.html");
@@ -67,7 +67,7 @@ And your done! Your compiled template can be stored in a file (**test.html**) or
 
 ## What next ?
 
-* [Advanced Guide](https://github.com/na2axl/bubble/wiki/Advanced-Guide)
+* [Advanced Guide](https://github.com/ElementaryFramework/AirBubble/wiki/Advanced-Guide)
 * Bubble's tags API
   * b:text
   * b:selectItems
