@@ -507,6 +507,11 @@ Example 1: **Basic example**
 
 Example 2: **Create a `ul` list from array:**
 
+```php
+$bubble->set("list", array("Item 1", "Item 2", "Item 3", "Item 4"));
+$bubble->set("nb_items" , count($bubble->get("list")));
+```
+
 ```xml
 <ul>
   <b:for var="i" from="0" to="{{ ${nb_items} - 1 }}">
@@ -542,6 +547,10 @@ of the `foreach` loop is:
 
 Example 1: **Building a list**
 
+```php
+$bubble->set("listItems", array("Item 1", "Item 2", "Item 3", "Item 4"));
+```
+
 ```xml
 <ol>
   <b:foreach value="${listItems}" var="item">
@@ -553,6 +562,10 @@ Example 1: **Building a list**
 > **NOTE**: The `key` attribute is optional. Only `value` and `var` attributes are mandatory.
 
 Example 2: **Select dropbox**
+
+```php
+$bubble->set("userOptions", array("opt1" => "Option 1", "opt12" => "Option 2", "opt3" => "Option 3", "opt4" => "Option 4"));
+```
 
 ```xml
 <select>
