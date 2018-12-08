@@ -11,9 +11,9 @@
 - [Functions context](#functions-context)
 - [Conditions](#conditions)
 - [Loops](#loops)
-  - `for` loop
-  - `foreach` loop
-- Data tables
+  - [`for` loop](#for-loop)
+  - [`foreach` loop](#foreach-loop)
+- [Data tables](#data-tables)
 - Template parts (`include`)
 - Abstract templates (`extends` and `block`)
 - Tokens API
@@ -482,3 +482,84 @@ a template variable (eg: `condition="${userIsConnected}"`), a data context metho
 or a function call (eg: `condition="{{ file_exists(${user.avatarPath}) }}"`).
 
 ## Loops
+
+In AirBubble template you can create two kind of loops, `for` loops and `foreach` loops.
+
+### `for` loop
+
+A `for` loop allow you to repeat a block rendering for a given number of time. The syntax of the `for` loop is:
+
+```xml
+<b:for var="variable_name" from="start_number" to="end_number">
+  <!-- Your content -->
+</b:for>
+```
+
+#### Examples
+
+Example 1: **Basic example**
+
+```xml
+<b:for var="i" from="1" to="5">
+  <b:text element="p" value="Iteration ${i}: Hello, World !" />
+</b:for>
+```
+
+Example 2: **Create a `ul` list from array:**
+
+```xml
+<ul>
+  <b:for var="i" from="0" to="{{ ${nb_items} - 1 }}">
+    <b:text element="li" value="${list[${i}]}" />
+  </b:for>
+</ul>
+```
+
+OR
+
+```xml
+<ul>
+  <b:for var="i" from="0" to="{{ ${nb_items} - 1 }}">
+    <b:text element="li" value="${list.${i}}" />
+  </b:for>
+</ul>
+```
+
+> **NOTE**: `from` and `to` attributes values are inclusive.
+
+### `foreach` loop
+
+A `foreach` loop allows you to pass through each values of an **iterable** object. The syntax
+of the `foreach` loop is:
+
+```xml
+<b:foreach value="iterable value" key="variable_name" var="variable_name">
+  <!-- Your content -->
+</b:foreach>
+```
+
+#### Examples
+
+Example 1: **Building a list**
+
+```xml
+<ol>
+  <b:foreach value="${listItems}" var="item">
+    <li>${item}</li>
+  </b:foreach>
+</ol>
+```
+
+> **NOTE**: The `key` attribute is optional. Only `value` and `var` attributes are mandatory.
+
+Example 2: **Select dropbox**
+
+```xml
+<select>
+  <b:foreach value="${userOptions}" key="option_id" var="option_name">
+    <option value="${option_id}">${option_name}</option>
+  </b:foreach>
+</select>
+```
+
+## Data tables
