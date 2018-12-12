@@ -28,6 +28,7 @@ Before create bubbles, you can change the behavior of the compiler by changing v
 - `templateBasePath`: The base path of templates. This is useful when creating abstract templates because the compiler search included templates from this path. Default value is **`./`**
 - `templateExtension`: The extension to use when resolving template paths without extension. Default value is **`bubble`**
 - `encoding`: The character encoding to use. Default value is **`utf-8`**
+- `leaveComments`: Define if comments must be removed in the compiled output or not. Default value is **`false`**
 
 To configure AirBubble, you just have to create a new instance of the configurator, define values, and call the static method `\ElementaryFramework\AirBubble\AirBubble::setConfiguration()` with your config.
 
@@ -38,9 +39,10 @@ use \ElementaryFramework\AirBubble\AirBubble;
 use \ElementaryFramework\AirBubble\AirBubbleConfig;
 
 // Create a configuration
-$config = new AirBubbleConfig();
-$config->setIndentOutput(false);
-$config->setTemplateBasePath(realpath(__DIR__ . "/app/templates/"));
+$config = (new AirBubbleConfig())
+  ->setIndentOutput(false)
+  ->setLeaveComments(true)
+  ->setTemplateBasePath(realpath(__DIR__ . "/app/templates/"));
 
 // Use the configuration for all AirBubble instances
 AirBubble::setConfiguration($config);
