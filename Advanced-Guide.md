@@ -895,6 +895,6 @@ Example 1: **HTML website base structure**
 
 ## What next?
 
-- Go further with AirBubble templates by browsing the [tokens api](https://github.com/ElementaryFramework/AirBubble/wiki/Tokens-API).
+- Go further with AirBubble templates by browsing the [tokens api](https://github.com/ElementaryFramework/AirBubble/wiki/Tokens-Api).
 - Become a AirBubble hacker by [creating your own components](https://github.com/ElementaryFramework/AirBubble/wiki/Creating-Components).
-- Know how the compiler works by browsing the [core api](https://github.com/ElementaryFramework/AirBubble/wiki/API).
+- Know how the compiler works by browsing the [core api](https://github.com/ElementaryFramework/AirBubble/wiki/Core-Api).
