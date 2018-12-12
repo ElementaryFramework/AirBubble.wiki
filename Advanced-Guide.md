@@ -14,9 +14,9 @@
   - [`for` loop](#for-loop)
   - [`foreach` loop](#foreach-loop)
 - [Data tables](#data-tables)
-- Template parts (`include`)
-- Abstract templates (`extends` and `block`)
-- Tokens API
+- [Template parts](#template-parts)
+- [Abstract templates](#abstract-templates)
+- [What next?](#what-next)
 
 ---
 
@@ -471,6 +471,7 @@ In AirBubble, you are able to do this by using the **`b:condition`** tag.
   <elseif condition="...">
     <b:text value="Text rendered if this condition is satified." />
   </elseif>
+  <!-- Any other elseif cases you want... -->
   <else>
     <b:text value="Text rendered when no condition is satisfied." />
   </else>
@@ -576,3 +577,322 @@ $bubble->set("userOptions", array("opt1" => "Option 1", "opt12" => "Option 2", "
 ```
 
 ## Data tables
+
+Data tables allows you to arrange a set of data of the same type in an HTML table, without using a loop.
+You just have to define your table structures, setting columns, headers, footers, etc and let AirBubble
+do the magic!
+
+```xml
+<b:dataTable value="iterable_value" var="variable_name" key="variable_name">
+
+  <!-- Add a column to the table -->
+  <column>
+    <head>
+      <!-- Column header content -->
+    </head>
+    <content>
+      <!-- Column body content -->
+    </content>
+    <foot>
+      <!-- Column footer content -->
+    </foot>
+  </column>
+
+  <!-- Add the number of columns you want -->
+
+</b:dataTable>
+```
+
+You create a new data table with the `b:dataTable` tag. AirBubble data tables are managed with columns, not rows,
+so to add a new column to the table you use the `column` tag. Inside columns, you can define the column header
+with the `head` tag, the column body with the `content` tag and the column footer with the `foot` tag.
+
+> **Notes**
+>
+> - The `b:dataTable` tag must have at least one `column` tag as child
+> - The `b:dataTable` tag can only contains `column` tags as children
+> - The `column` tag must have only one `content` tag in the child list
+> - The `head` tag is optional in `column` tags, and must be unique if present
+> - The `foot` tag is optional in `column` tags, and must be unique if present
+
+## Examples
+
+Example: **Show a list of registered users**
+
+```php
+<?php
+
+use \ElementaryFramework\AirBubble\Data\IAirBubbleDataContext;
+
+class User implements IAirBubbleDataContext {
+
+    public $data = array(
+        "id" => 1,
+        "username" => "na2axl",
+        "password" => "1234567890",
+        "email" => "ax.lnana@outlook.com",
+        "banished" => false,
+        "activated" => true,
+        "administrator" => true
+    );
+
+    public function __construct(?array $data = null) {
+      if ($data !== null) {
+        $this->data = $data;
+      }
+    }
+
+    public function isAdmin() {
+        return $this->data["administrator"];
+    }
+
+    public function isBanished() {
+        return $this->data["banished"];
+    }
+
+    public function isActivated() {
+        return $this->data["activated"];
+    }
+
+    public function isUser($username) {
+        return $this->data["username"] === $username;
+    }
+}
+```
+
+```php
+// Retrieve the list of users from the database...
+// Store the list in $rawList...
+
+$usersList = array();
+
+// Generate the array of User objects
+foreach ($rawList as $rawUser) {
+  array_push($usersList, new User($rawUser));
+}
+
+// Send the array to the template
+$bubble->set("usersList", $usersList);
+```
+
+```xml
+<!DOCTYPE html>
+<b:bubble xmlns:b="http://bubble.na2axl.tk/schema">
+  <html lang="en">
+
+    <head>
+      <meta charset="UTF-8"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+      <title>AirBubble Data Table Test</title>
+    </head>
+
+    <body>
+      <b:dataTable value="${usersList}" var="user" key="i">
+        <column>
+          <head>
+            <b:text element="b" value="#" />
+          </head>
+          <content>
+            <!-- The key is zero-based, so we add 1 to simulate a row counter. -->
+            <b:text value="{{ ${i} + 1 }}" />
+          </content>
+        </column>
+
+        <column>
+          <head>
+            <b:text element="b" value="Username" />
+          </head>
+          <content>
+            <b:text value="${user.data.username}" />
+          </content>
+        </column>
+
+        <column>
+          <head>
+            <b:text element="b" value="Email" />
+          </head>
+          <content>
+            <b:text value="${user.data.email}" />
+          </content>
+        </column>
+      </b:dataTable>
+    </body>
+
+  </html>
+</b:bubble>
+```
+
+## Template parts
+
+With AirBubble, you can split a template file into multiple parts, and reuse these parts in another files. You
+just have to use the `b:include` tag to include a template into another.
+
+```xml
+<b:include path="path_to_template_to_include" />
+```
+
+### Example
+
+`navbar.bubble`
+
+```xml
+<b:bubble xmlns="http://bubble.na2axl.tk/schema">
+  <header>
+    <nav>
+      <ul>
+        <b:foreach value="${navMenuList}" var="menu">
+          <li class="{{ @lower(${current_page}) === @lower(${menu}) ? 'active' : 'normal' }}" >${menu}</li>
+        </b:foreach>
+      </ul>
+    </nav>
+  </header>
+</b:bubble>
+```
+
+`footer.bubble`
+
+```xml
+<b:bubble xmlns="http://bubble.na2axl.tk/schema">
+  <footer>
+    <div>
+      <b:text element="p" style="text-align: center;" value="Copyright &copy; ${appName}" />>
+    </div>
+  </footer>
+</b:bubble>
+```
+
+`home.bubble`
+
+```xml
+<b:bubble xmlns="http://bubble.na2axl.tk/schema">
+  <html lang="en">
+
+    <head>
+      <meta charset="UTF-8"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+      <title>AirBubble Template Test</title>
+    </head>
+
+    <body>
+      <!-- This will automatically search for a template file with name navbar, with the extension defined in AirBubbleConfig, starting at the templates base path defined in AirBubbleConfig -->
+      <b:include path="navbar" current_page="Home" />
+      <main>
+        Welcome to the Home page !
+      </main>
+      <!-- Absolute and relative paths are also supported -->
+      <b:include path="./footer.bubble" />
+    </body>
+
+  </html>
+</b:bubble>
+```
+
+```php
+$bubble->set("navMenuList", array("Home", "About", "Contact"));
+$bubble->set("appName", "My awesome portfolio");
+```
+
+**REMARKS**: Using the `b:include` tag, only the `path` attribute is mandatory, all other attributes will be
+considered as *template part variables declarations*. In the previous example, we define `navMenuList` and `appName` as data used to render the template file `home.bubble` which includes `header.bubble` and
+`footer.bubble`. But, `header.bubble` use a third data binding value (`current_page`), this value is defined
+in `home.bubble` at the inclusion time (`<b:include path="navbar" current_page="Home" />`) by the `current_page`
+attribute. By this way, you have the possibility to change the behavior of a template parts according to the
+file which includes them.
+
+> **Note**: When overwriting template parts variables with attributes at the inclusion time, the value defined
+> in the AirBubble data model, if any, is also overwritten, **only for the concerned template part**.
+
+## Abstract templates
+
+**Abstract templates** are template files which have to be inherited to be properly rendered. You can use
+abstract templates to create a base structure for another (eg. the HTML structure of all pages of your site,
+the base structure of some kind of posts of your blog (image posts, video posts, etc)).
+
+A template become *abstract* when he contains at least one `b:block` tag:
+
+```xml
+<b:block name="block_name" />
+```
+
+> **Note**: When rendering abstract templates, the `b:block` tag renders **nothing**.
+
+At this this time, the abstract template can now be inherited by other template files to override the set of
+`b:block` tags:
+
+```xml
+<b:bubble xmlns:b="http://bubble.na2axl.tk/schema" extends="path_to_the_abstract_template">
+  <block_name>
+    <!-- Content overriding the block in abstract template -->
+  </block_name>
+</bubble>
+```
+
+The `extends` attribute is mandatory when overriding abstract templates, its value is the path to the template
+file to inherit from. In concrete templates, the child list of the `b:bubble` tag **must** be tags of with names
+defined by `b:block` tags in abstract templates, no other tags are allowed.
+
+### Example
+
+Example 1: **HTML website base structure**
+
+**base.bubble**: Abstract template
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<b:bubble xmlns:b="http://bubble.na2axl.tk/schema">
+  <html lang="en">
+    <head>
+      <meta charset="utf-8"/>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+      <title>${page_title}</title>
+      <meta name="description" content="${page_description}" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="robots" content="all,follow" />
+      <link rel="stylesheet" href="/assets/css/g.r.i.d.css" />
+      <link rel="stylesheet" href="/assets/css/main.css" />
+      <b:block name="styles" />
+    </head>
+    <body>
+      <b:block name="content" />
+      <script src="/assets/js/jquery.js" />
+      <script src="/assets/js/g.r.i.d.js" />
+      <script src="/assets/js/main.js" />
+      <b:block name="scripts" />
+    </body>
+  </html>
+</b:bubble>
+```
+
+**home.bubble**: Concrete template
+
+```xml
+<b:bubble xmlns:b="http://bubble.na2axl.tk/schema" extends="base">
+  <styles>
+    <link rel="stylesheet" href="/assets/css/home.css" />
+    <link rel="stylesheet" href="/assets/css/carousel.css" />
+  </styles>
+
+  <content>
+    <div>
+      My awesome page content, with carousels, sliders, charts and other cool stuffs !
+    </div>
+  <content>
+
+  <scripts>
+    <link rel="stylesheet" href="/assets/css/carousel.js" />
+    <link rel="stylesheet" href="/assets/css/home.js" />
+  </scripts>
+</b:bubble>
+```
+
+> **Note**: The order of overridden blocks in concrete templates is independent of the declaration order
+> in the abstract template.
+
+## What next?
+
+- Go further with AirBubble templates by browsing the [tokens api](https://github.com/ElementaryFramework/AirBubble/wiki/Tokens-API).
+- Become a AirBubble hacker by [creating your own components](https://github.com/ElementaryFramework/AirBubble/wiki/Creating-Components).
+- Know how the compiler works by browsing the [core api](https://github.com/ElementaryFramework/AirBubble/wiki/API).
