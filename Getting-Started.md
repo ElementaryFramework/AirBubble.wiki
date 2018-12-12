@@ -17,20 +17,20 @@ Bubble use a XML-like syntax to create and compile templates. A minimal bubble t
 ```xml
 <!DOCTYPE html>
 <b:bubble xmlns:b="http://bubble.na2axl.tk/schema">
-    <html lang="en">
+  <html lang="en">
 
-        <head>
-            <meta charset="UTF-8"/>
-            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-            <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
-            <title>Bubble Template Test</title>
-        </head>
+    <head>
+      <meta charset="UTF-8"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+      <title>Bubble Template Test</title>
+    </head>
 
-        <body>
-            <b:text value="Hello, world!"/>
-        </body>
+    <body>
+      <b:text value="Hello, world!"/>
+    </body>
 
-    </html>
+  </html>
 </b:bubble>
 ```
 
@@ -72,15 +72,6 @@ And your done! Your compiled template can be stored in a file (**test.html**) or
 </html>
 ```
 
-## What next ?
+## What next?
 
-* [Advanced Guide](https://github.com/ElementaryFramework/AirBubble/wiki/Advanced-Guide)
-* Bubble's tags API
-  * b:text
-  * b:selectItems
-  * b:dataTable
-  * b:include
-  * b:block
-  * b:condition
-  * b:for
-  * b:foreach
+Go further with AirBubble by following the [advanced guide](https://github.com/ElementaryFramework/AirBubble/wiki/Advanced-Guide).
