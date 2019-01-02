@@ -11,6 +11,7 @@
   - [Bubble functions list](#bubble-functions-list)
 - [Functions context](#functions-context)
 - [Conditions](#conditions)
+  - [Inline conditions](#inline-conditions)
 - [Loops](#loops)
   - [`for` loop](#for-loop)
     - [Examples](#examples)
@@ -417,10 +418,10 @@ echo $bubble->renderFile("test.bubble");
   </head>
   <body>
     Hello, World ! <br />
-    With AirBubble, you can pass to the template a data context, which allows
-    you to use all public members (methods and properties) of a class in your
-    template, and also access properties and call methods which are not defined
-    in this class !
+    With AirBubble, you can pass to the template a <b>dynamic</b> data context,
+    which allows you to use all public members (methods and properties) of a
+    class in your template, and also access properties and call methods which
+    are not defined in this class !
     <ul>
       <li>Is whitney ?: false</li>
       <li>Username: na2axl</li>
@@ -644,6 +645,17 @@ In AirBubble, you are able to do this by using the **`b:condition`** tag.
 The value of the `condition` attribute must be a **boolean**, which can be strongly typed (eg: `condition="{{ true }}"`),
 a template variable (eg: `condition="${userIsConnected}"`), a data context method or property (eg: `condition="${sessionManager.isActiveSession()}"`),
 or a function call (eg: `condition="{{ file_exists(${user.avatarPath}) }}"`).
+
+### Inline conditions
+
+Inline conditions are useful when we want to change the state or a simple value according to a single condition. In AirBubble,
+you create an inline condition with the double braces notation:
+
+```xml
+  <button id="{{ ${sessionManager.isActiveSession()} ? 'logoutBtn' : 'loginBtn' }}">
+    {{ ${sessionManager.isActiveSession()} ? 'Logout' : 'Login' }}
+  </button>
+```
 
 ## Loops
 
@@ -979,7 +991,7 @@ A template become *abstract* when he contains at least one `b:block` tag:
 <b:block name="block_name" />
 ```
 
-> **Note**: When rendering abstract templates, the `b:block` tag renders **nothing**.
+> **Note**: When rendering abstract templates directly, the `b:block` tag renders **nothing**.
 
 At this this time, the abstract template can now be inherited by other template files to override the set of
 `b:block` tags:
@@ -992,9 +1004,9 @@ At this this time, the abstract template can now be inherited by other template 
 </bubble>
 ```
 
-The `extends` attribute is mandatory when overriding abstract templates, its value is the path to the template
-file to inherit from. In concrete templates, the child list of the `b:bubble` tag **must** be tags of with names
-defined by `b:block` tags in abstract templates, no other tags are allowed.
+The `extends` attribute is mandatory when overriding abstract template, its value is the path to the template
+file to inherit from. In concrete templates, the child list of the `b:bubble` tag **must** be tags with names
+defined by the set of `b:block` tags in the inherited abstract template, no other tags are allowed.
 
 ### Example
 
@@ -1040,7 +1052,7 @@ Example 1: **HTML website base structure**
 
   <content>
     <div>
-      My awesome page content, with carousels, sliders, charts and other cool stuffs !
+      My awesome home page content, with carousels, sliders, charts and other cool stuffs !
     </div>
   <content>
 
