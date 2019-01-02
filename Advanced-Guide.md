@@ -5,6 +5,7 @@
 - [Data binding](#data-binding)
   - [Example of primitive type data binding](#example-of-primitive-type-data-binding)
   - [Example of data binding with data context](#example-of-data-binding-with-data-context)
+  - [Example of data binding with dynamic data context](#example-of-data-binding-with-dynamic-data-context)
 - [Functions](#functions)
   - [Example](#example)
   - [Bubble functions list](#bubble-functions-list)
@@ -12,10 +13,15 @@
 - [Conditions](#conditions)
 - [Loops](#loops)
   - [`for` loop](#for-loop)
+    - [Examples](#examples)
   - [`foreach` loop](#foreach-loop)
+    - [Examples](#examples-1)
 - [Data tables](#data-tables)
+- [Examples](#examples-2)
 - [Template parts](#template-parts)
+  - [Example](#example-1)
 - [Abstract templates](#abstract-templates)
+  - [Example](#example-2)
 - [What next?](#what-next)
 
 ---
@@ -260,6 +266,161 @@ echo $bubble->renderFile("test.bubble");
     With AirBubble, you can pass to the template a data context, which allows
     you to use all public members (methods and properties) of a class in your
     template!
+    <ul>
+      <li>Is whitney ?: false</li>
+      <li>Username: na2axl</li>
+      <li>Email: ax.lnana@outlook.com</li>
+      <li>Activated: true</li>
+      <li>Banished: false</li>
+    </ul>
+  </body>
+</html>
+```
+
+### Example of data binding with dynamic data context
+
+**test.bubble**: Template
+
+```xml
+<!DOCTYPE html>
+<b:bubble xmlns:b="http://bubble.na2axl.tk/schema">
+  <html lang="en">
+
+    <head>
+      <meta charset="UTF-8"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+      <title>AirBubble Template Test</title>
+    </head>
+
+    <body>
+      <b:text value="${hello}"/>
+      <br/>
+      With AirBubble, you can pass to the template a <b>dynamic</b> data context, which allows you to use all public members (methods and properties) of a class in your template, and also access properties and call methods which are not defined in this class !
+      <ul>
+        <!-- Call dynamic method "is()" -->
+        <li>Is ${username} ?: ${dynamic.is(${username})}</li>
+        <!-- Access dynamic properties -->
+        <li>Username: ${dynamic.username}</li>
+        <li>Email: ${dynamic.email}</li>
+        <li>Activated: ${dynamic.activated}</li>
+        <li>Banished: ${dynamic.banished}</li>
+      </ul>
+    </body>
+
+  </html>
+</b:bubble>
+```
+
+**user.php**: Data context
+
+```php
+<?php
+
+use \ElementaryFramework\AirBubble\Data\IAirBubbleDynamicDataContext;
+
+class User implements IAirBubbleDynamicDataContext {
+
+    private $_data = array(
+        "id" => 1,
+        "username" => "na2axl",
+        "password" => "1234567890",
+        "email" => "ax.lnana@outlook.com",
+        "banished" => false,
+        "activated" => true,
+        "administrator" => true
+    );
+
+    /**
+     * Method called when the DataResolver try to find a dynamic property.
+     *
+     * @param string $name The name of the dynamic property.
+     *
+     * @return mixed
+     */
+    public function getBubbleProperty(string $name)
+    {
+        return $this->_data[$name];
+    }
+
+    /**
+     * Method called when the DataResolver try to find an indexed dynamic property.
+     *
+     * @param string $name  The name of the dynamic indexed property.
+     * @param mixed  $index The index to access in the property.
+     *
+     * @return mixed
+     */
+    public function getBubbleIndexedProperty(string $name, $index)
+    {
+        return null;
+    }
+
+    /**
+     * Method called when the DataResolver try to find a dynamic method.
+     *
+     * @param string $name       The name of the dynamic method.
+     * @param array  $parameters The set of parameters of the dynamic method.
+     *
+     * @return mixed
+     */
+    public function callBubbleMethod(string $name, array $parameters)
+    {
+        switch ($name)
+        {
+            case "is":
+                return $this->_data["username"] === $parameters[0];
+
+            // More dynamic methods can come here...
+        }
+
+        return null;
+    }
+}
+```
+
+**test.php**: Compiler
+
+```php
+<?php
+
+// Require the dynamic data context
+require_once "user.php";
+
+use \ElementaryFramework\AirBubble\AirBubble;
+
+// Create a new instance of the compiler
+$bubble = new AirBubble();
+
+// Send data to template
+$bubble->set("hello", "Hello, World !");
+$bubble->set("username", "whitney");
+$bubble->set("context", new User());
+
+// Compiles the template file and write the output in another
+$bubble->compileFile("test.bubble", "test.html");
+
+// Compiles the template file and return the output as string
+echo $bubble->renderFile("test.bubble");
+```
+
+**test.html**: Compiled output
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>AirBubble Template Test</title>
+  </head>
+  <body>
+    Hello, World ! <br />
+    With AirBubble, you can pass to the template a data context, which allows
+    you to use all public members (methods and properties) of a class in your
+    template, and also access properties and call methods which are not defined
+    in this class !
     <ul>
       <li>Is whitney ?: false</li>
       <li>Username: na2axl</li>
