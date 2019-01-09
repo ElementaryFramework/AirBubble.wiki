@@ -6,6 +6,7 @@
   - [Example of primitive type data binding](#example-of-primitive-type-data-binding)
   - [Example of data binding with data context](#example-of-data-binding-with-data-context)
   - [Example of data binding with dynamic data context](#example-of-data-binding-with-dynamic-data-context)
+  - [Dynamically assign variables in the template](#dynamically-assign-variables-in-the-template)
 - [Functions](#functions)
   - [Example](#example)
   - [Bubble functions list](#bubble-functions-list)
@@ -433,6 +434,43 @@ echo $bubble->renderFile("test.bubble");
 </html>
 ```
 
+### Dynamically assign variables in the template
+
+It is possible to directly assign variables into the template. The **`b:assign`** tag is used for these cases.
+
+For example, the template code:
+
+```xml
+<b:assign var="foo" value="Hello" />
+<b:assign var="baz" value="World" />
+<p> This text is rendered from dynamically assigned variables: "${foo}, ${baz} !" </p>
+```
+
+will render:
+
+```html
+<p> This text is rendered from dynamically assigned variables: "Hello, World !" </p>
+```
+
+> **NOTE**: The `b:assign` tag renders nothing on the compiled HTML.
+
+The `b:assign` tag is also capable to edit the value of an externally declared variable. For example:
+
+```php
+$bubble->set("age", 21);
+```
+
+```xml
+<p> You have ${age} years old ! </p>
+<b:assign var="age" value="12" />
+```
+
+```html
+<p> You have 12 years old ! </p>
+```
+
+> **NOTE**: The `b:assign` tag is a PRE_PARSE_TOKEN type, so it's parsed before any other token, without taking care of the position in the DOM.
+
 ## Functions
 
 In AirBubble templates you are able to call native PHP functions and built-in functions. Every calls must be wrapped in **double** braces (**`{{`** and **`}}`**). All of built-in AirBubble functions must start with an **`@`** to create a difference with native PHP functions.
@@ -512,6 +550,7 @@ echo $bubble->renderFile("test.bubble");
 
 ### Bubble functions list
 
+- **`@isset(string var_name)`**: Check if `var_name` is a defined template variable.
 - **`@upper(string text)`**: Transform your `text` in uppercase.
 - **`@lower(string text)`**: Transform your `text` in lowercase.
 - **`@capitalize(string text)`**: Capitalize the first letter of your `text`.
